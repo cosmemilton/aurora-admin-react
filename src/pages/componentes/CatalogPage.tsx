@@ -10,7 +10,8 @@ export function CatalogPage() {
   const [params, setParams] = useSearchParams()
   const query = params.get('q') ?? ''
   const search = normalizeSearch(query)
-  const category = categories.find(item => item.id === pathname.toLowerCase().split('/').filter(Boolean)[1])
+  const currentPath = pathname.toLowerCase().replace(/\/+$/, '')
+  const category = categories.find(item => currentPath === `${catalogPath}/${item.id}`)
   const items = catalog.filter(item => (!category || item.category.id === category.id) &&
     normalizeSearch([item.label, item.name, item.slug.replaceAll('-', ' '), item.description, item.category.label].join(' ')).includes(search))
 
