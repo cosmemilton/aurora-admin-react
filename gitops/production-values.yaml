@@ -1,3 +1,3 @@
 image:
   repository: ghcr.io/cosmemilton/aurora-admin-react
-  digest: ""
+  digest: "sha256:c488a9ad5aa0c61d3ab675f3769312046fe990c73b79836e1c8a327ffb23d4c2"
